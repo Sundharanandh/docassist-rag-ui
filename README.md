@@ -1,5 +1,10 @@
 # 💬 DocAssist AI — Angular Frontend
 
+Watch the complete implementation of Retrieval-Augmented Generation (RAG) using Spring AI, Google Gemini, PostgreSQL pgvector and Angular.
+
+https://github.com/user-attachments/assets/2ddfa065-67c4-4d2a-894e-c44f4150fa72
+
+
 A document-based AI chat application built using Angular 21, integrated with a Spring Boot and Spring AI backend.
 
 DocAssist AI allows users to upload PDF documents, ask questions, receive AI-generated answers and continue previous conversations through a single document workspace.
