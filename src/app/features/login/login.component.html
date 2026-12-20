@@ -1,0 +1,175 @@
+<div class="login-container">
+
+  <!-- Left branding section -->
+
+  <section class="branding">
+
+    <div class="brand-name">
+      <div class="logo">D</div>
+      DocAssist AI
+    </div>
+
+    <div class="brand-content">
+
+      <span class="badge">
+        AI DOCUMENT ASSISTANT
+      </span>
+
+      <h1>
+        Your documents.
+        <br>
+        <span>Better answers.</span>
+      </h1>
+
+      <p>
+        Upload PDFs, ask questions and find answers
+        from your documents in seconds.
+      </p>
+
+      <div class="features">
+
+        <div>✓ &nbsp; Intelligent document search</div>
+
+        <div>✓ &nbsp; Context-aware conversations</div>
+
+        <div>✓ &nbsp; Personal document library</div>
+
+      </div>
+
+    </div>
+
+    <div class="brand-footer">
+      Powered by Spring AI & Gemini
+    </div>
+
+  </section>
+
+  <!-- Right login section -->
+
+  <section class="login-section">
+
+    <div class="login-card">
+
+      <div class="mobile-brand">
+        DocAssist AI
+      </div>
+
+      <h2>Welcome back</h2>
+
+      <p class="subtitle">
+        Sign in to your document workspace
+      </p>
+
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="login()">
+
+        <!-- Username -->
+
+        <div class="form-group">
+
+          <label for="username">
+            Username
+          </label>
+
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+          />
+
+          @if (
+            loginForm.controls.username.touched &&
+            loginForm.controls.username.invalid
+          ) {
+
+            <small>Username is required</small>
+
+          }
+
+        </div>
+
+        <!-- Password -->
+
+        <div class="form-group">
+
+          <label for="password">
+            Password
+          </label>
+
+          <div class="password-wrapper">
+
+            <input
+              id="password"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()">
+
+              {{ showPassword() ? 'Hide' : 'Show' }}
+
+            </button>
+
+          </div>
+
+          @if (
+            loginForm.controls.password.touched &&
+            loginForm.controls.password.invalid
+          ) {
+
+            <small>Password is required</small>
+
+          }
+
+        </div>
+
+        <!-- Error message -->
+
+        @if (errorMessage()) {
+
+          <div class="error-message" role="alert">
+
+            {{ errorMessage() }}
+
+          </div>
+
+        }
+
+        <!-- Submit button -->
+
+        <button
+          type="submit"
+          class="login-button"
+          [disabled]="loading()">
+
+          @if (loading()) {
+
+            Signing in...
+
+          } @else {
+
+            Sign in →
+
+          }
+
+        </button>
+
+      </form>
+
+      <p class="footer-text">
+        Secure access to your personal workspace
+      </p>
+
+    </div>
+
+  </section>
+
+</div>

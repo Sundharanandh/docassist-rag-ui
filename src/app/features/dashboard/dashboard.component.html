@@ -1,0 +1,339 @@
+<div class="workspace">
+
+  <!-- SIDEBAR -->
+
+  <aside>
+
+    <h2>
+      DocAssist <span>AI</span>
+    </h2>
+
+    <!-- Upload document -->
+
+    <input
+      #file
+      hidden
+      type="file"
+      accept=".pdf"
+      (change)="upload(file)"
+    />
+
+    <button
+      class="primary"
+      [disabled]="!!busy() || loadingHistory()"
+      (click)="file.click()">
+
+      ＋ Upload PDF
+
+    </button>
+
+    <!-- Search document -->
+
+    <input
+      type="search"
+      [(ngModel)]="filter"
+      placeholder="Find a PDF"
+      aria-label="Find a PDF"
+    />
+
+    <!-- Document count -->
+
+    <div class="row">
+
+      <strong>
+        Documents ({{ docs().length }})
+      </strong>
+
+      <button
+        [disabled]="!!busy() || loadingHistory()"
+        (click)="refresh()">
+
+        Refresh
+
+      </button>
+
+    </div>
+
+    <!-- Document list -->
+
+    <nav>
+
+      @for (doc of docs(); track doc.id) {
+
+        @if (
+          doc.file_name.toLowerCase()
+            .includes(filter.trim().toLowerCase())
+        ) {
+
+          <div
+            class="row"
+            [class.active]="doc.id === selected()?.id">
+
+            <button
+              class="file"
+              [disabled]="!!busy() || loadingHistory()"
+              (click)="choose(doc)">
+
+              {{ doc.file_name }}
+
+              <small>
+                {{ doc.total_chunks }} chunks
+              </small>
+
+            </button>
+
+            <button
+              [disabled]="!!busy() || loadingHistory()"
+              (click)="remove(doc)"
+              [attr.aria-label]="'Delete ' + doc.file_name">
+
+              Delete
+
+            </button>
+
+          </div>
+
+        }
+
+      }
+
+    </nav>
+
+    <!-- User profile -->
+
+    <div class="row">
+
+      {{ auth.currentUser() }}
+
+      <button (click)="auth.logout()">
+
+        Logout
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CHAT AREA -->
+
+  <main>
+
+    <!-- Chat header -->
+
+    <header class="row">
+
+      <strong>
+
+        {{ selected()?.file_name || 'My workspace' }}
+
+      </strong>
+
+      <button
+        [disabled]="!selected() || !!busy() || loadingHistory()"
+        (click)="newChat()">
+
+        ＋ New chat
+
+      </button>
+
+    </header>
+
+
+    <!-- Chat history -->
+
+    <section
+      #history
+      [scrollTop]="history.scrollHeight">
+
+      <!-- Loading previous conversation -->
+
+      @if (loadingHistory()) {
+
+        <div class="history-loading" role="status">
+
+          Loading conversation history...
+
+        </div>
+
+      } @else {
+
+        <!-- Display previous and current messages -->
+
+        @for (turn of turns(); track $index) {
+
+          <!-- User question -->
+
+          <p class="question">
+
+            {{ turn.q }}
+
+          </p>
+
+          <!-- AI answer -->
+
+          <!-- AI answer -->
+
+<b>DocAssist AI</b>
+
+@if (turn.a) {
+
+  <div
+    class="markdown-body"
+    [innerHTML]="turn.a | markdown">
+  </div>
+
+} @else {
+
+  @if (busy() === 'Answering' && $last) {
+
+    <div class="thinking">
+
+      Reading your document
+
+      <span>.</span>
+      <span>.</span>
+      <span>.</span>
+
+    </div>
+
+  } @else {
+
+    <p class="answer-error">
+
+      No answer received.
+
+    </p>
+
+  }
+
+}
+
+        } @empty {
+
+          <!-- Welcome screen -->
+
+          <div class="welcome">
+
+            <h1>
+
+              {{ selected()
+                ? 'Ask your PDF'
+                : 'Your document workspace' }}
+
+            </h1>
+
+            <p>
+
+              {{ selected()
+                ? 'Ask a question or try a suggestion.'
+                : 'Upload a PDF to start.' }}
+
+            </p>
+
+            @if (selected()) {
+
+              <button
+                (click)="draft =
+                  'Summarize this document in five points.'">
+
+                Summarize
+
+              </button>
+
+              <button
+                (click)="draft =
+                  'What are the main topics?'">
+
+                Main topics
+
+              </button>
+
+            }
+
+          </div>
+
+        }
+
+      }
+
+    </section>
+
+
+    <!-- CHAT INPUT -->
+
+    <footer>
+
+      <div role="status">
+
+        {{ busy() || notice() }}
+
+      </div>
+
+      <form
+        class="row"
+        (ngSubmit)="send()">
+
+        <input
+          name="question"
+          [(ngModel)]="draft"
+          placeholder="Ask about this PDF…"
+          aria-label="Question"
+          autocomplete="off"
+          [disabled]="
+            !!busy() ||
+            !selected() ||
+            loadingHistory()
+          "
+        />
+
+        @if (busy() === 'Answering') {
+
+          <button
+            type="button"
+            (click)="stop()">
+
+            Stop
+
+          </button>
+
+        } @else {
+
+          <button
+            type="submit"
+            class="primary"
+            [disabled]="
+              !!busy() ||
+              !selected() ||
+              !draft.trim() ||
+              loadingHistory()
+            ">
+
+            Send ↑
+
+          </button>
+
+        }
+
+      </form>
+
+      <!-- Streaming toggle -->
+
+      <label>
+
+        <input
+          type="checkbox"
+          [(ngModel)]="stream"
+          [disabled]="!!busy() || loadingHistory()"
+        />
+
+        Stream answers
+
+      </label>
+
+    </footer>
+
+  </main>
+
+</div>

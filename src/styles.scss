@@ -1,0 +1,231 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* ============================= */
+/* AI MARKDOWN RESPONSE */
+/* ============================= */
+
+.markdown-body {
+  color: #243247;
+  font-size: 15px;
+  line-height: 1.85;
+  margin: 14px 0 32px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Headings */
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 24px 0 12px;
+}
+
+.markdown-body h1 {
+  font-size: 26px;
+}
+
+.markdown-body h2 {
+  font-size: 22px;
+}
+
+.markdown-body h3 {
+  font-size: 19px;
+}
+
+.markdown-body h4 {
+  font-size: 17px;
+}
+
+/* Paragraph */
+
+.markdown-body p {
+  margin: 10px 0;
+  white-space: normal;
+}
+
+/* Bold text */
+
+.markdown-body strong {
+  color: #0f172a;
+  font-weight: 650;
+}
+
+/* Lists */
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 26px;
+  margin: 14px 0;
+}
+
+.markdown-body li {
+  margin: 7px 0;
+}
+
+.markdown-body li::marker {
+  color: #0f766e;
+  font-weight: 600;
+}
+
+/* Inline code */
+
+.markdown-body :not(pre) > code {
+  background: #eef2f7;
+  color: #be185d;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+  font-size: 14px;
+}
+
+/* Code blocks */
+
+.markdown-body pre {
+  background: #0d1117;
+  color: #e6edf3;
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 12px;
+  border: 1px solid #30363d;
+  overflow-x: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre;
+}
+
+/* Tables */
+
+.markdown-body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+.markdown-body th {
+  background: #0f766e;
+  color: white;
+  font-weight: 600;
+  text-align: left;
+}
+
+.markdown-body th strong {
+  color: white;
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 12px 16px;
+  border: 1px solid #dbe3ec;
+  vertical-align: top;
+}
+
+.markdown-body tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+/* Quotes */
+
+.markdown-body blockquote {
+  border-left: 4px solid #14b8a6;
+  background: #f0fdfa;
+  padding: 12px 18px;
+  margin: 18px 0;
+  color: #115e59;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Links */
+
+.markdown-body a {
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+/* Horizontal divider */
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 24px 0;
+}
+
+/* Loading animation */
+
+.thinking {
+  color: #64748b;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.thinking span {
+  display: inline-block;
+  font-weight: bold;
+  animation: typing 1.4s infinite;
+}
+
+.thinking span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%, 80%, 100% {
+    opacity: 0.3;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+.answer-error {
+  color: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking span {
+    animation: none;
+  }
+}
